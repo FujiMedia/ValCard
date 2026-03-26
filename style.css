@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffe6eb;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Screens */
+#envelope-screen, #letter-screen {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#letter-screen {
+  background: #fff0f5;
+  display: none;
+}
+/* Fade overlay */
+#fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+/* Letter style */
+.letter {
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  margin-top: 100px;
+}
+
+#envelope {
+  width: 250px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#envelope:hover {
+  transform: scale(1.05);
+}
+
+#hint {
+  margin-top: 15px;
+  color: #555;
+}
+/* Bounce animation */
+@keyframes bounceOpen {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.2); }
+  50%  { transform: scale(0.95); }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.open-animation {
+  animation: bounceOpen 0.6s ease;
+}
+.open-animation {
+  animation: bounceOpen 0.6s ease;
+  filter: drop-shadow(0 0 15px pink);
+}
+#typing-text::after {
+  content: "|";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+#petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* clicks go through */
+  overflow: hidden;
+  z-index: 999; /* above envelope/letter */
+}
+
+/* Basic petal style */
+.petal {
+  position: absolute;
+  width: 20px;        /* petal size */
+  height: 20px;
+  background: url('petal.png') no-repeat center/contain; /* your petal image */
+  opacity: 0.8;
+  pointer-events: none;
+  animation-name: fall;
+  animation-timing-function: linear;
+}
+
+/* Falling animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+/* Container covers the screen */
+#flowers-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* so clicks go through */
+  overflow: hidden;
+  z-index: 999;
+}
+
+/* Flower style */
+.flower {
+  position: absolute;
+  width: 50px; /* was 30px, now bigger */
+  height: 50px;
+  background: url('flower.png') no-repeat center/contain;
+  opacity: 0;
+  transform: translateY(0) scale(0.5); /* start small, bounce to full size */
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
